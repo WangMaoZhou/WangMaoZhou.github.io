@@ -185,7 +185,11 @@
   .org.shopee{color:#ff8a66;border-color:rgba(255,122,80,.45);background:rgba(255,122,80,.08)}
   .org.uni{color:var(--teal);border-color:rgba(47,212,167,.4);background:rgba(47,212,167,.07)}
   .org.side{color:var(--amber);border-color:rgba(242,179,61,.45);background:rgba(242,179,61,.08)}
-  @media(min-width:820px){.card[data-org="side"]{grid-column:1/-1}}
+  .card-link{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;min-height:40px;
+    padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(10,14,19,.5);
+    color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
+  .card-link:hover{border-color:var(--amber);color:var(--amber)}
+  .card-link:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
   .steps{display:grid;gap:10px;margin:0}
   .steps div{display:grid;grid-template-columns:66px 1fr;gap:12px}
   .steps dt{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding-top:3px}
@@ -270,8 +274,8 @@
     .nav,.filters,.cta,.mail-row .btn-ghost,.copy-note{display:none!important}
     body{background:#fff;color:#111}
     .hero,.stats,.contact,footer,.pipe,.card,.skill,.focus,.ai,.flow div,.node,.hub,.pipe-sep,.foot-links a{background:#fff!important;box-shadow:none}
-    .card,.skill,.focus,.pipe,.ai,.node,.hub,.pipe-sep,.chips li,.tags li,.status,.org,.foot-links a{border-color:#bbb}
-    .foot-links a{color:#111}
+    .card,.skill,.focus,.pipe,.ai,.node,.hub,.pipe-sep,.chips li,.tags li,.status,.org,.foot-links a,.card-link{border-color:#bbb}
+    .foot-links a,.card-link{color:#111;background:#fff!important}
     h1,h1 .en,h2,h3,h4,.role,.stat b,.stat b em,.hub b,.node,.focus h3,.steps dd b,.tl ul li b,
     .about p strong,.lede strong,.when,.tl li.edu .when,.steps dt,.steps .p dt,.steps .a dt,.steps .v dt,
     .sec-head .no,.pipe-arrow,.focus li svg,.tags li,.chips li,.org,.org.shopee,.org.uni,.btn-ghost{color:#111}
@@ -350,7 +354,7 @@
     <div class="wrap stats-in">
       <div class="stat"><b>6<em> <span data-i18n="st1u">年</span></em></b><span data-i18n="st1">數據分析經驗，涵蓋價格、廣告、促銷與會員分析</span></div>
       <div class="stat"><b>4<em> <span data-i18n="st2u">個領域</span></em></b><span data-i18n="st2">百貨、超商、電商與製造業</span></div>
-      <div class="stat"><b>6<em> <span data-i18n="st3u">個專案</span></em></b><span data-i18n="st3">代表專案，另有 1 個個人專案</span></div>
+      <div class="stat"><b>6<em> <span data-i18n="st3u">個專案</span></em></b><span data-i18n="st3">代表專案，另有 2 個個人專案</span></div>
       <div class="stat"><b><span data-i18n="st4t">跨部門整合</span></b><span data-i18n="st4">與 3 個技術團隊、7+ 業務單位協作</span></div>
     </div>
   </div>
@@ -581,11 +585,19 @@ var PROJECTS = [
     v:{zh:"跨團隊以一致的數字進行討論，並大幅減少人工彙整報表時間；<b>ETL／SQL 優化使自動排程總耗時減少逾 70%</b>。",en:"Aligned cross-team discussions on consistent figures and substantially reduced manual report compilation; <b>ETL/SQL optimization reduced total automated job runtime by over 70%</b>."},
     tags:["Tableau","SSRS"] },
   { org:"side", orgLabel:{zh:"個人專案",en:"Side Project"},
-    title:{zh:"蔬果批發 AI 訂單轉譯系統",en:"AI Order Translation for Produce Wholesalers"},
-    p:{zh:"蔬果批發訂單多以 LINE 訊息傳入，品項俗名、數量與單位寫法不一，人工逐筆整理耗時且容易出錯。",en:"Produce wholesale orders arrive as LINE messages with inconsistent item nicknames, quantities, and units, making manual order-by-order processing slow and error-prone."},
-    a:{zh:"建置 <b>LINE AI 訂單轉譯系統</b>：以 AI 解析訊息中的品項、數量、單位與出貨日期，搭配俗名與客戶對照資料統一品項名稱；無法確認的內容標記為待人工確認，不自行猜測。訂單經手機版介面覆核確認後，產出各客戶<b>出貨單</b>與<b>品項彙總</b>，並支援出貨單列印。",en:"Built a <b>LINE AI order-translation system</b>: AI parses items, quantities, units, and delivery dates from messages, with alias and customer reference data standardizing item names; anything unconfirmed is flagged for human review rather than guessed. After review and confirmation in a mobile interface, the system produces per-customer <b>delivery notes</b> and <b>item summaries</b>, with delivery-note printing supported."},
+    title:{zh:"LINE AI 蔬菜批發訂單轉譯系統",en:"LINE AI Order Translation for Vegetable Wholesalers"},
+    p:{zh:"蔬菜批發訂單多以 LINE 文字、圖片與語音訊息傳入，品項俗名、數量與單位寫法不一，人工逐筆整理耗時且容易出錯。",en:"Vegetable wholesale orders arrive as LINE text, image, and voice messages with inconsistent item nicknames, quantities, and units, making manual order-by-order processing slow and error-prone."},
+    a:{zh:"建置 <b>LINE AI 訂單轉譯系統</b>：自動將 LINE 叫貨訊息（文字／圖片／語音）轉為結構化訂單，解析品項、數量、單位與出貨日期，搭配俗名與客戶對照資料統一品項名稱；無法確認的內容標記為待人工確認，不自行猜測。以 <b>Google Sheet</b> 作為資料庫，訂單經手機介面覆核確認後，產出各客戶<b>出貨單</b>與<b>品項彙總</b>，並支援出貨單列印。",en:"Built a <b>LINE AI order-translation system</b> that automatically converts LINE order messages (text / image / voice) into structured orders, parsing items, quantities, units, and delivery dates, with alias and customer reference data standardizing item names; anything unconfirmed is flagged for human review rather than guessed. <b>Google Sheets</b> serves as the database, and after review and confirmation in a mobile interface, the system produces per-customer <b>delivery notes</b> and <b>item summaries</b>, with delivery-note printing supported."},
     v:{zh:"將收單、AI 轉譯、人工確認到出貨單產出串成完整流程，人工只需處理例外項目，降低整理時間與漏單、錯單風險；展現將 AI 應用於傳統產業的流程改善與系統設計實作能力。",en:"Connects order intake, AI translation, human confirmation, and delivery-note output into one flow, leaving only exceptions for manual handling and reducing processing time and the risk of missed or incorrect orders; demonstrates applying AI to process improvement and system design in a traditional industry."},
-    tags:["LINE","AI","Apps Script"] }
+    tags:["LINE","AI","Google Sheets","Apps Script"] },
+  { org:"side", orgLabel:{zh:"個人專案 · 2020",en:"Side Project · 2020"},
+    title:{zh:"蝦皮商品爬蟲（早期專案）",en:"Shopee Product Crawler (Early Project)"},
+    p:{zh:"早期練習專案：希望自動蒐集蝦皮商品資料，取代人工逐筆查看與記錄。",en:"An early practice project: collecting Shopee product data automatically instead of browsing and recording items manually."},
+    a:{zh:"撰寫網路爬蟲蒐集蝦皮商品資料，作為電商資料蒐集的實作練習。網站結構其後已多次改版，此專案保留作學習歷程紀錄，不再維護。",en:"Wrote a web crawler to collect Shopee product data as a hands-on exercise in e-commerce data collection. The site structure has since changed repeatedly; the project is kept as a record of my learning path and is no longer maintained."},
+    v:{zh:"累積電商平台資料蒐集的實作經驗，也是後續競品價格追蹤工作的起點。",en:"Built hands-on experience collecting e-commerce platform data — the starting point for my later competitor price tracking work."},
+    tags:["Web Crawler","GitHub"],
+    link:"https://github.com/WangMaoZhou/Web_Crawler_Shopee_EC",
+    linkLabel:{zh:"GitHub 專案",en:"View on GitHub"} }
 ];
 
 var I18N = {
@@ -603,7 +615,7 @@ var I18N = {
     adStripT:"Platform ad analysis", adStripS:"Placement traffic analysis · Automated Paid Ads ROAS/ROI tracking reports",
     st1u:"yrs", st1:"Data analytics experience across pricing, advertising, promotions, and member analysis",
     st2u:"domains", st2:"Department stores, convenience stores, e-commerce, and manufacturing",
-    st3u:"projects", st3:"Selected representative projects, plus 1 side project",
+    st3u:"projects", st3:"Selected representative projects, plus 2 side projects",
     st4t:"Cross-functional integration", st4:"Working with 3 technical teams and 7+ business units",
     aboutH:"About me", aboutSub:"Consumer, product, and price analytics experience across retail channels and e-commerce platforms.",
     about1:"Currently at Shopee Taiwan, responsible for <strong>competitor price tracking and price analysis</strong> and <strong>platform advertising analysis</strong>: the former estimates own-platform buyer effective prices so the pricing team can monitor market prices under consistent definitions; the latter covers placement traffic analysis and automated Paid Ads ROAS/ROI tracking reports, helping the marketing team optimize bidding strategy and budget allocation.",
@@ -615,7 +627,7 @@ var I18N = {
     focus3:"<b>Data foundations & automation</b>: Hive/ETL table integration, AI Bot alerts and Q&A queries, Text-to-SQL and AI-assisted development",
     focus4:"<b>Process improvement & system design</b>: production-line simulation, bottleneck analysis, and workflow redesign, applied to data pipelines and automation tools",
     projH:"Selected projects", projSub:"Each project begins with a business problem: define the problem, build the data and tools, and track decision outcomes.",
-    fAll:"All", fUni:"Uni-President (7-Eleven)", sideH:"Side project", sideSub:"Outside work, applying AI, process improvement, and system design to traditional-industry operations.",
+    fAll:"All", fUni:"Uni-President (7-Eleven)", sideH:"Side projects", sideSub:"Outside work, applying AI, process improvement, and system design to traditional-industry operations.",
     expH:"Experience & education", expSub:"From department-store and convenience-store retail analytics to e-commerce competitor price tracking and platform ad analysis.",
     present:"Present", job3when:"During master's program",
     job1t:"Senior Data Analyst · Competitor Price Tracking & Platform Ad Analysis",
@@ -679,6 +691,7 @@ function cardHtml(p, L){
       + '<div class="a"><dt>'+L.lblA+'</dt><dd>'+p.a[lang]+'</dd></div>'
       + '<div class="v"><dt>'+L.lblV+'</dt><dd>'+p.v[lang]+'</dd></div>'
       + '</dl>'
+      + (p.link ? '<a class="card-link" href="'+p.link+'" target="_blank" rel="noopener noreferrer">'+p.linkLabel[lang]+' <span aria-hidden="true">↗</span></a>' : '')
       + '<ul class="tags">'+p.tags.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul>'
       + '</article>';
 }
