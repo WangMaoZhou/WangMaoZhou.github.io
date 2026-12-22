@@ -1,233 +1,721 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <title>MAO-ZHOU WANG</title>
-    <!-- 引入 Bootstrap CSS 檔案 -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
-    <!-- 引入自訂 CSS 檔案 -->
-    <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="王茂洲 Joel Wang — Senior Data Analyst，台北。競品價格追蹤與價格分析、平台廣告分析。" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Joel Wang 王茂洲 — Senior Data Analyst" />
+<meta property="og:description" content="6 年零售、電商數據分析經驗，兼具製造業流程改善與系統設計背景，Shopee Taiwan 資深數據分析師：競品價格追蹤與價格分析、平台廣告分析（版位流量分析、Paid Ads ROAS/ROI 追蹤）。" />
+<meta property="og:locale" content="zh_TW" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Joel Wang 王茂洲 — Senior Data Analyst" />
+<meta name="twitter:description" content="競品價格追蹤與價格分析、平台廣告分析 — 台北，台灣。" />
+<link rel="icon" href="data:," />
+<title>Joel Wang 王茂洲 — Senior Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0e13; --bg2:#0d131b; --panel:#121a24; --panel2:#16202d;
+    --line:#22303f; --line2:#2c3f52;
+    --ink:#eef3f8; --mut:#a7b6c4; --dim:#71859a;
+    --amber:#f2b33d; --amber-ink:#1a1206; --cyan:#45c8e8; --teal:#2fd4a7;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans TC",system-ui,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--amber);color:var(--amber-ink)}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",monospace}
 
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,14,19,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:14px;min-height:56px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;text-decoration:none;min-height:40px}
+  .brand .mark{
+    width:32px;height:32px;border-radius:9px;background:var(--amber);color:var(--amber-ink);
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;flex:none;
+  }
+  .nav-links{display:none;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;color:var(--mut);font-size:14px;padding:9px 12px;border-radius:9px;min-height:40px;
+    display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--panel)}
+  .lang{margin-left:auto;display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;flex:none}
+  .nav-links + .lang{margin-left:10px}
+  .lang button{
+    background:transparent;border:0;color:var(--mut);padding:0 16px;min-height:38px;font-size:14px;font-weight:600;
+  }
+  .lang button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
+  @media(min-width:760px){.nav-links{display:flex}.lang{margin-left:10px}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(720px 420px at 88% -10%,rgba(69,200,232,.13),transparent 62%),
+      radial-gradient(640px 460px at -12% 8%,rgba(242,179,61,.10),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;gap:36px;padding-top:44px;padding-bottom:40px}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:68px;padding-bottom:60px;gap:48px}}
+  .status{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px;
+    border:1px solid var(--line2);border-radius:999px;padding:6px 14px;background:rgba(18,26,36,.7)}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+  h1{margin:20px 0 6px;font-size:clamp(40px,9vw,64px);line-height:1.12;font-weight:900;letter-spacing:.01em}
+  h1 .en{display:block;font-size:.52em;font-weight:700;color:var(--amber);letter-spacing:.04em;margin-top:8px}
+  .role{font-size:clamp(18px,4.4vw,23px);font-weight:600;margin:14px 0 0}
+  .role .sep{color:var(--dim);font-weight:400;margin:0 8px}
+  .role .loc{color:var(--mut);font-weight:500}
+  .lede{color:var(--mut);font-size:16.5px;max-width:34em;margin:16px 0 0}
+  .lede strong{color:var(--ink);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .tags li{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--cyan);
+    border:1px solid rgba(69,200,232,.35);background:rgba(69,200,232,.07);
+    padding:5px 12px;border-radius:999px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:12px;
+    font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid transparent;
+  }
+  .btn svg{flex:none}
+  .btn-primary{background:var(--amber);color:var(--amber-ink)}
+  .btn-primary:hover{background:#ffc554}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+  .btn-ghost:hover{border-color:var(--dim);background:var(--panel)}
+
+  /* pipeline diagram */
+  .pipe{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line2);border-radius:20px;padding:22px 20px 18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .pipe-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+  .pipe-head b{font-size:15px}
+  .pipe-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim)}
+  .pipe-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .pipe-row.three{grid-template-columns:repeat(3,1fr)}
+  .pipe-row.two{grid-template-columns:repeat(2,1fr)}
+  .pipe-sep{margin-top:14px;border:1px dashed var(--line2);border-radius:13px;padding:12px 16px;
+    display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+  .pipe-sep b{font-size:15px}
+  .pipe-sep span{color:var(--mut);font-size:13px}
+  .node{
+    border:1px solid var(--line2);background:rgba(10,14,19,.55);border-radius:11px;
+    padding:10px 6px;text-align:center;font-size:13px;font-weight:600;line-height:1.4;
+  }
+  .node small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:10.5px;color:var(--dim);margin-top:3px}
+  .pipe-arrow{display:flex;justify-content:center;padding:7px 0;color:var(--amber)}
+  .hub{
+    border:1px solid rgba(242,179,61,.55);background:rgba(242,179,61,.08);border-radius:13px;
+    padding:14px 16px;text-align:center;
+  }
+  .hub b{font-size:17px;color:var(--amber)}
+  .hub span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+  .node.out{border-color:rgba(47,212,167,.4)}
+  .node.out small{color:var(--teal)}
+
+  /* ---------- stats ---------- */
+  .stats{border-bottom:1px solid var(--line);background:var(--bg2)}
+  .stats-in{display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:820px){.stats-in{grid-template-columns:repeat(4,1fr)}}
+  .stat{padding:24px 18px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  @media(max-width:819px){
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  .stat b{display:block;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.15;color:var(--ink)}
+  .stat b em{font-style:normal;color:var(--amber);font-size:.52em;font-weight:700}
+  .stat>span{color:var(--mut);font-size:13.5px}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:14px;font-weight:600}
+  h2{font-size:clamp(25px,5.4vw,34px);margin:0;font-weight:800;letter-spacing:.01em}
+  .sec-sub{color:var(--mut);margin:0 0 28px;max-width:44em}
+
+  .about{display:grid;gap:22px}
+  @media(min-width:920px){.about{grid-template-columns:1.25fr .75fr}}
+  .about p{color:var(--mut);margin:0 0 16px;font-size:16.5px}
+  .about p strong{color:var(--ink)}
+  .focus{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:20px}
+  .focus h3{margin:0 0 14px;font-size:15px;color:var(--amber)}
+  .focus ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .focus li{display:flex;gap:11px;color:var(--mut);font-size:15px}
+  .focus li svg{flex:none;margin-top:3px;color:var(--teal)}
+  .focus li b{color:var(--ink);font-weight:600}
+
+  /* projects */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .filters button{
+    min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);
+    background:transparent;color:var(--mut);font-weight:600;font-size:14.5px;
+  }
+  .filters button[aria-pressed="true"]{background:var(--ink);color:#0a0e13;border-color:var(--ink)}
+  .cards{display:grid;gap:16px}
+  @media(min-width:820px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px;
+  }
+  .card[hidden]{display:none}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card h3{margin:0;font-size:19px;line-height:1.4}
+  .org{flex:none;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+    padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);margin-top:2px}
+  .org.shopee{color:#ff8a66;border-color:rgba(255,122,80,.45);background:rgba(255,122,80,.08)}
+  .org.uni{color:var(--teal);border-color:rgba(47,212,167,.4);background:rgba(47,212,167,.07)}
+  .org.side{color:var(--amber);border-color:rgba(242,179,61,.45);background:rgba(242,179,61,.08)}
+  @media(min-width:820px){.card[data-org="side"]{grid-column:1/-1}}
+  .steps{display:grid;gap:10px;margin:0}
+  .steps div{display:grid;grid-template-columns:66px 1fr;gap:12px}
+  .steps dt{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding-top:3px}
+  .steps .p dt{color:#ff8a66}.steps .a dt{color:var(--cyan)}.steps .v dt{color:var(--teal)}
+  .steps dd{margin:0;color:var(--mut);font-size:15px}
+  .steps dd b{color:var(--ink);font-weight:600}
+  .card .tags{margin-top:auto;padding-top:4px}
+  .card .tags li{font-size:12px;padding:3px 10px}
+
+  /* timeline */
+  .tl{position:relative;margin:6px 0 0;padding:0;list-style:none}
+  .tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line2)}
+  .tl li{position:relative;padding:0 0 34px 38px}
+  .tl li:last-child{padding-bottom:6px}
+  .tl li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--amber)}
+  .tl li.edu::before{border-color:var(--cyan)}
+  .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--amber);font-weight:600}
+  .tl li.edu .when{color:var(--cyan)}
+  .tl h3{margin:4px 0 2px;font-size:20px}
+  .tl .title{color:var(--mut);font-weight:600}
+  .tl p{color:var(--mut);margin:10px 0 0;max-width:46em;font-size:15.5px}
+  .tl ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .tl ul li{padding:0 0 0 20px;color:var(--mut);font-size:15px}
+  .tl ul li::before{content:"";left:2px;top:11px;width:7px;height:7px;border:0;border-radius:2px;background:var(--line2)}
+  .tl ul li b{color:var(--ink);font-weight:600}
+  .tl ul.tags{display:flex;margin-top:14px}
+  .tl ul.tags li{padding:5px 12px;color:var(--cyan);font-size:13px}
+  .tl ul.tags li::before{content:none}
+
+  /* skills */
+  .skill-grid{display:grid;gap:16px}
+  @media(min-width:820px){.skill-grid{grid-template-columns:1fr 1fr}}
+  .skill{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:22px}
+  .skill-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .skill-head .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:rgba(69,200,232,.1);color:var(--cyan)}
+  .skill:nth-child(2) .ic{background:rgba(242,179,61,.12);color:var(--amber)}
+  .skill:nth-child(3) .ic{background:rgba(47,212,167,.1);color:var(--teal)}
+  .skill:nth-child(4) .ic{background:rgba(255,138,102,.12);color:#ff8a66}
+  .skill h3{margin:0;font-size:17.5px}
+  .skill p{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+  .chips li{border:1px solid var(--line2);background:rgba(10,14,19,.5);border-radius:9px;
+    padding:6px 13px;font-size:14px;font-weight:600}
+
+  /* AI workflow */
+  .ai{border:1px solid rgba(242,179,61,.4);border-radius:20px;overflow:hidden;
+    background:linear-gradient(135deg,rgba(242,179,61,.09),rgba(69,200,232,.05) 55%,var(--panel))}
+  .ai-in{padding:26px 22px}
+  @media(min-width:820px){.ai-in{padding:34px 36px}}
+  .ai h3{margin:0 0 8px;font-size:21px}
+  .ai .intro{color:var(--mut);margin:0 0 24px;max-width:46em}
+  .flow{display:grid;gap:14px}
+  @media(min-width:820px){.flow{grid-template-columns:repeat(3,1fr)}}
+  .flow div{background:rgba(10,14,19,.55);border:1px solid var(--line2);border-radius:14px;padding:18px}
+  .flow .n{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-weight:600;font-size:13px}
+  .flow h4{margin:8px 0 6px;font-size:16.5px}
+  .flow p{margin:0;color:var(--mut);font-size:14.5px}
+
+  /* contact */
+  .contact{margin:56px 0 0;border-top:1px solid var(--line);background:var(--bg2)}
+  .contact-in{padding-top:48px;padding-bottom:40px;text-align:center}
+  .contact h2{font-size:clamp(26px,6vw,38px)}
+  .contact p{color:var(--mut);margin:12px auto 26px;max-width:34em}
+  .mail-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .copy-note{min-height:24px;color:var(--teal);font-size:14px;margin-top:14px}
+  footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--dim);font-size:13.5px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media print{
+    .nav,.filters,.cta,.mail-row .btn-ghost,.copy-note{display:none!important}
+    body{background:#fff;color:#111}
+    .hero,.stats,.contact,footer,.pipe,.card,.skill,.focus,.ai,.flow div,.node,.hub,.pipe-sep{background:#fff!important;box-shadow:none}
+    .card,.skill,.focus,.pipe,.ai,.node,.hub,.pipe-sep,.chips li,.tags li,.status,.org{border-color:#bbb}
+    h1,h1 .en,h2,h3,h4,.role,.stat b,.stat b em,.hub b,.node,.focus h3,.steps dd b,.tl ul li b,
+    .about p strong,.lede strong,.when,.tl li.edu .when,.steps dt,.steps .p dt,.steps .a dt,.steps .v dt,
+    .sec-head .no,.pipe-arrow,.focus li svg,.tags li,.chips li,.org,.org.shopee,.org.uni,.btn-ghost{color:#111}
+    .lede,.about p,.steps dd,.tl p,.tl ul li,.skill p,.sec-sub,.contact p,.stat>span,.hub span,
+    .node small,.node.out small,.tl .title,.role .loc,.status,.focus li,.pipe-head span,.pipe-sep span,
+    footer,.ai .intro,.flow p{color:#333}
+    section{padding:28px 0 4px}
+    .card[hidden]{display:flex!important}
+    .card,.skill,.tl li{break-inside:avoid}
+  }
+</style>
 </head>
-
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
-            <a class="navbar-brand text-white mx-5" href="index.html">MAO-ZHOU WANG</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link text-white mx-2" href="index.html">Home</a>
-                    </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-white mx-2" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Projects
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="data_analysis.html">Data Analysis</a>
-                            <a class="dropdown-item" href="Visual_Analysis.html">Visual Analysis</a>
-                            <a class="dropdown-item" href="cralwer.html">Web Crawler</a>
-                            <a class="dropdown-item" href="#">More</a>
-                        </div>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white mx-2" href="#footer">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-    <main>
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-5 left-section">
-                    <div class="row" style="border: 1px solid #30363D; border-radius: 8px  ;background-color: #0D1117">
-                        <div class="col-md-12">
-                            <img src="assets/S__432398338.jpg" alt="Profile Picture">
-                        </div>
-                    </div>
-                    <div class="row" style="border: 1px solid #30363D; border-radius: 8px  ;background-color: #0D1117">
-                        <div class="col-md-12">
-                            <h2>Skills</h2>
-                            <div class="skill-indicators">
-                                <div class="skill-indicator">
-                                    <span class="skill-name">PL</span>
-                                    <div class="progress prog" data-toggle="collapse" href="#progSubskills" role="button" aria-expanded="false" aria-controls="progSubskills">
-                                        <div class="progress-bar custom-bar prog " role="progressbar" style="width: 55%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <div class="collapse" id="progSubskills">
-                                        <span class="skill-name">Python</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar  " role="progressbar" style="width: 60%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">R</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">Html/Css</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 30%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-indicator">
-                                    <span class="skill-name">DV</span>
-                                    <div class="progress prog" data-toggle="collapse" href="#VisualSubskills" role="button" aria-expanded="false" aria-controls="VisualSubskills">
-                                        <div class="progress-bar custom-bar Visual" role="progressbar" style="width: 75%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <div class="collapse" id="VisualSubskills">
-                                        <span class="skill-name">Tableau</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 80%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">Power bi</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 70%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">SSRS</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 90%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-indicator">
-                                    <span class="skill-name">DB</span>
-                                    <div class="progress sql" data-toggle="collapse" href="#sqlSubskills" role="button" aria-expanded="false" aria-controls="sqlSubskills">
-                                        <div class="progress-bar custom-bar sql" role="progressbar" style="width: 70%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <div class="collapse" id="sqlSubskills">
-                                        <span class="skill-name">Ms sql</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">My sql</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 30%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">Impala</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 70%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">Hive</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 60%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                        <span class="skill-name">Big query</span>
-                                        <div class="progress">
-                                            <div class="progress-bar custom-subbar" role="progressbar" style="width: 15%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                    </div>
-                                </div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark">JW</span><span data-i18n="brand">王茂洲 Joel Wang</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about" data-i18n="navAbout">關於我</a>
+      <a href="#projects" data-i18n="navProjects">專案</a>
+      <a href="#experience" data-i18n="navExp">經歷</a>
+      <a href="#skills" data-i18n="navSkills">技能</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langZh" aria-pressed="true">中文</button>
+      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
 
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" style="border: 1px solid #30363D; border-radius: 8px  ;background-color: #0D1117">
-                        <div class="col-md-12">
-                            <h2>Experience</h2>
-                            <div class="timeline">
-                                <div class="timeline-item">
-                                    <h3>－2021-2023</h3>
-                                    <h4>President Chain Store Corporation</h4>
-                                    <p>Data Analyst</p>
-                                </div>
-                                <div class="timeline-item">
-                                    <h3>－2018-2020</h3>
-                                    <h4>National Kaohsiung University of Science and Technology</h4>
-                                    <p>Department of Marketing Distribution Management</p>
-                                </div>
-                                <div class="timeline-item">
-                                    <h3>－2016-2020</h3>
-                                    <h4>National Formosa University</h4>
-                                    <p>
-                                        Department of Industrial Management</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-7 right-section">
-                    <div class="row" style="border: 1px solid #30363D; border-radius: 8px ;background-color: #0D1117 ">
-                        <div class="col-md-12" style="color: white">
-                            <h2>About Me</h2>
-                            <div class="about_me">
-                                <p>I'm a Data Analyst in the retail industry. I specialize in using data visualization techniques to provide valuable insights, establish business KPIs, and facilitate decision-making processes. I create automated and visualized reports to streamline workflow processes, and collaborate with cross-functional teams to conduct in-depth explorations of store operations, sales, products, and membership data. I leverage statistical and machine learning methods to uncover hidden insights and identify valuable business opportunities, helping my team and organization make data-driven decisions and achieve improved performance and growth.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" style="border: 1px solid #30363D; border-radius: 8px  ;background-color: #0D1117">
-                        <div class="col-md-12">
-                            <h2>Projects</h2>
-                            <div class="project-cards">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h4 class="card-title">Data Analysis</h4>
-                                        <p class="card-text">Downloading...</p>
-                                        <a href="data_analysis.html" class="btn btn-primary">More</a>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h4 class="card-title">Web Crawler</h4>
-                                        <p class="card-text">Downloading...</p>
-                                        <a href="data_analysis.html" class="btn btn-primary">More</a>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h4 class="card-title">Machine Learning</h4>
-                                        <p class="card-text">Downloading...</p>
-                                        <a href="data_analysis.html" class="btn btn-primary">More</a>
-                                    </div>
-                                </div>
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h4 class="card-title">Visual Analysis</h4>
-                                        <p class="card-text">Downloading...</p>
-                                        <a href="https://public.tableau.com/app/profile/wang.mao.zhou?authMode=activationSuccess" class="btn btn-primary">More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><i></i><span data-i18n="status">電商與零售數據分析</span></span>
+        <h1><span data-i18n="name">王茂洲</span><span class="en" id="nameEn">JOEL WANG</span></h1>
+        <p class="role"><span data-i18n="role">資深數據分析師</span><span class="sep">/</span><span class="loc" data-i18n="loc">台北，台灣</span></p>
+        <p class="lede" data-i18n-html="lede">6 年零售、電商數據分析經驗，兼具製造業流程改善與系統設計背景，目前於 <strong>Shopee Taiwan</strong> 負責競品價格追蹤與價格分析，以及平台廣告分析。</p>
+        <ul class="tags">
+          <li data-i18n="tagPricing">競品價格追蹤</li><li data-i18n="tagMember">平台廣告分析</li><li>Presto SQL</li><li>Python</li><li>Hive</li><li>ETL</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:maozhou0112@gmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span data-i18n="ctaMail">寄信給我</span>
+          </a>
+          <a class="btn btn-ghost" href="#projects"><span data-i18n="ctaProjects">查看代表專案</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
         </div>
-    </main>
+      </div>
 
-
-
-    <footer id="footer" class="text-white py-3 mt-auto">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-md-left text-center mb-3 mb-md-0">All rights reserved © 2023 MZ WANG</div>
-                <div class="col-md-6 text-md-right text-center">
-                    <a href="#" class="text-white mr-3"><i class="fab fa-line fa-lg"></i></a>
-                    <a href="#" class="text-white mr-3"><i class="fab fa-instagram fa-lg"></i></a>
-                    <a href="https://www.linkedin.com/in/mao-zhou-wang-651b60210/" class="text-white mr-3"><i class="fab fa-linkedin fa-lg"></i></a>
-                    <a href="https://github.com/WangMaoZhou" class="text-white mr-3"><i class="fab fa-github fa-lg"></i></a>
-                </div>
-            </div>
+      <div class="pipe" aria-label="Data pipeline diagram">
+        <div class="pipe-head"><b data-i18n="pipeTitle">我負責的資料流程</b><span>DATA PIPELINE</span></div>
+        <div class="pipe-row three">
+          <div class="node"><span data-i18n="src1">競品價格</span><small>COMPETITOR</small></div>
+          <div class="node"><span data-i18n="src2">訂單</span><small>ORDERS</small></div>
+          <div class="node"><span data-i18n="src3">促銷優惠</span><small>PROMO</small></div>
         </div>
+        <div class="pipe-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+        <div class="hub"><b data-i18n="hubTitle">Hive 資料層</b><span data-i18n="hubSub">ETL 排程、欄位與指標定義對齊</span></div>
+        <div class="pipe-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+        <div class="pipe-row two">
+          <div class="node out"><span data-i18n="out1">自家實付價估算</span><small>EFFECTIVE PRICE</small></div>
+          <div class="node out"><span data-i18n="out3">AI Bot 推送與問答查詢</span><small>AI BOT ALERTS</small></div>
+        </div>
+        <div class="pipe-sep"><b data-i18n="adStripT">平台廣告分析</b><span data-i18n="adStripS">版位流量分析 · Paid Ads ROAS／ROI 自動化追蹤報表</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap stats-in">
+      <div class="stat"><b>6<em> <span data-i18n="st1u">年</span></em></b><span data-i18n="st1">數據分析經驗，涵蓋價格、廣告、促銷與會員分析</span></div>
+      <div class="stat"><b>4<em> <span data-i18n="st2u">個領域</span></em></b><span data-i18n="st2">百貨、超商、電商與製造業</span></div>
+      <div class="stat"><b>6<em> <span data-i18n="st3u">個專案</span></em></b><span data-i18n="st3">代表專案，另有 1 個個人專案</span></div>
+      <div class="stat"><b><span data-i18n="st4t">跨部門整合</span></b><span data-i18n="st4">與 3 個技術團隊、7+ 業務單位協作</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2 data-i18n="aboutH">關於我</h2></div>
+      <p class="sec-sub" data-i18n="aboutSub">從零售通路到電商平台，累積消費者、商品與價格分析經驗。</p>
+      <div class="about">
+        <div>
+          <p data-i18n-html="about1">目前於 Shopee Taiwan 主責<strong>競品價格追蹤與價格分析</strong>及<strong>平台廣告分析</strong>：前者估算自家平台買家實付價，使定價團隊以一致定義掌握市場價格；後者進行版位流量分析並建立 Paid Ads ROAS／ROI 自動化追蹤報表，協助行銷團隊優化競價策略與預算配置。</p>
+          <p data-i18n-html="about2">專長在於<strong>數據分析</strong>，以<strong>流程改善</strong>為手段：將業務問題拆解為可驗證的假設，以資料驗證，並重新設計作業流程、追蹤決策成效。碩士研究<strong>顧客行為狀態轉移預測</strong>，並以連鎖超商多店鋪時效性商品銷售預測發表研討會論文；碩士期間於百貨通路實習，其後於統一超商從事促銷、會員與商品分析。大學曾協助 PET 吹瓶機製造廠產線改善專案，以 FlexSim 與 SIMUL8 模擬產線、分析瓶頸，並提出機台與人力配置的改善方案。</p>
+          <p data-i18n-html="about3">分析成果亦建置為系統與工具，包括競品價格追蹤流程、自家平台買家實付價估算與 AI Bot 推送及對話式問答查詢（以自然語言提問、即時取得回覆）；並善用公司導入的 <strong>AI 工具</strong>（Text-to-SQL、AI 輔助開發）進行分析，使團隊能以最新資料進行價格與廣告決策。</p>
+        </div>
+        <aside class="focus">
+          <h3 data-i18n="focusH">專業領域</h3>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="focus1"><b>競品價格追蹤與分析</b>：蒐集競品價格，估算自家平台買家實付價與折扣率</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="focus2"><b>平台廣告分析</b>：版位流量分析、Paid Ads ROAS／ROI 自動化追蹤，協助優化競價策略與預算配置</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="focus3"><b>資料基礎與自動化</b>：Hive／ETL 資料表整合、AI Bot 推送與問答查詢、Text-to-SQL 與 AI 輔助開發</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n-html="focus4"><b>流程改善與系統設計</b>：產線模擬、瓶頸分析與作業流程重新設計，並應用於資料流程與自動化工具建置</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2 data-i18n="projH">代表專案</h2></div>
+      <p class="sec-sub" data-i18n="projSub">每個專案均由業務問題出發：先定義問題，再建置資料與工具，並追蹤決策成效。</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="fAll">全部</button>
+        <button type="button" data-filter="shopee" aria-pressed="false">Shopee Taiwan</button>
+        <button type="button" data-filter="uni" aria-pressed="false" data-i18n="fUni">統一超商</button>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- SIDE PROJECT -->
+  <section id="side">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2 data-i18n="sideH">個人專案</h2></div>
+      <p class="sec-sub" data-i18n="sideSub">工作之外，將 AI、流程改善與系統設計應用於傳統產業作業。</p>
+      <div class="cards" id="sideCards"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2 data-i18n="expH">經歷與學歷</h2></div>
+      <p class="sec-sub" data-i18n="expSub">從百貨與超商的零售資料分析，到電商平台的競品價格追蹤與平台廣告分析。</p>
+      <ol class="tl">
+        <li>
+          <span class="when">2023/08 — <span data-i18n="present">至今</span></span>
+          <h3>Shopee Taiwan</h3>
+          <span class="title" data-i18n="job1t">資深數據分析師 · 競品價格追蹤與平台廣告分析</span>
+          <p data-i18n="job1p">負責競品價格追蹤與價格分析，以及平台廣告分析。</p>
+          <ul>
+            <li data-i18n-html="job1a"><b>競品價格追蹤體系主責</b>：涵蓋 3 個競品平台與四層處理流程；串接整合約 <b>40 張 Hive 資料表</b>（約 20 張由我直接負責），對齊 3 個技術團隊與 7+ 業務單位的欄位與指標定義，建置並維護 <b>4 個 Dashboard</b></li>
+            <li data-i18n-html="job1b"><b>自家平台買家實付價估算</b>與折扣率推估：整合訂單、促銷與優惠券資料，估算方法經實際成交誤差對照後採用</li>
+            <li data-i18n-html="job1c"><b>平台廣告分析</b>：版位流量分析與 Paid Ads <b>ROAS／ROI</b> 自動化追蹤報表，協助行銷團隊優化競價策略與預算配置</li>
+            <li data-i18n-html="job1d"><b>AI Bot 推送與對話式問答查詢</b>：異常與價差品項自動推送至訂閱的業務單位，需求方亦可透過 Bot 以對話方式提問查詢</li>
+            <li data-i18n-html="job1e">跨部門支援品類、會員、物流、賣家營運與營收分析，並協助統一指標定義</li>
+            <li data-i18n-html="job1f"><b>Apps Script</b> 自動化匯入 Hive，並建置 <b>Markdown 知識庫</b>供 AI 助手自助取數</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">2021/05 — 2023/08</span>
+          <h3 data-i18n="job2org">統一超商（7-Eleven）</h3>
+          <span class="title" data-i18n="job2t">數據分析管理師 · Data Analysis Specialist</span>
+          <p data-i18n="job2p">負責促銷、會員與商品資料分析，建立儀表板與自動化報表，支援行銷與品類團隊決策。</p>
+          <ul>
+            <li data-i18n-html="job2a"><b>促銷與優惠券成效</b>及核銷表現分析，支援行銷與品類決策</li>
+            <li data-i18n-html="job2b">進行 <b>VIP 會員分析</b>；商品層級<b>購物籃關聯分析（Apriori）</b></li>
+            <li data-i18n-html="job2c"><b>Python 爬蟲（BeautifulSoup／Selenium）</b>蒐集外部資料，<b>jieba／difflib</b> 商品分類、品類對應與品牌解析</li>
+            <li data-i18n-html="job2d"><b>Tableau／SSRS</b> 跨部門與轉投資事業 BI 儀表板，減少人工彙整</li>
+            <li data-i18n-html="job2e"><b>資料分析培訓與推廣</b>，擴大各單位資料運用</li>
+            <li data-i18n-html="job2f"><b>ETL／SQL 效能優化</b>，自動排程總耗時減少<b>逾 70%</b></li>
+          </ul>
+        </li>
+        <li class="edu">
+          <span class="when">2018/09 — 2020/06</span>
+          <h3 data-i18n="eduOrg">國立高雄科技大學</h3>
+          <span class="title" data-i18n="eduT">行銷與流通管理系 · 碩士</span>
+          <p data-i18n="eduP">研究聚焦行銷與流通管理，碩士論文為《顧客行為狀態轉移預測模型之研究》。</p>
+          <p data-i18n-html="eduConf"><b style="color:var(--ink)">研討會發表</b>：2019 中國工業工程學會年會暨學術研討會（CIIE 2019）《多店鋪複數時效性商品銷售預測之研究－以台灣知名連鎖超商為例》（蘇煜傑、歐宗殷、王茂洲）。</p>
+        </li>
+        <li>
+          <span class="when">2019/07 — 2019/08 · <span data-i18n="job3when">碩士期間</span></span>
+          <h3 data-i18n="job3org">高青時尚股份有限公司（百貨）</h3>
+          <span class="title" data-i18n="job3t">實習（職稱：行銷企劃人員）· 數據分析</span>
+          <p data-i18n="job3p">碩士期間於百貨通路實習兩個月，從事數據分析工作。</p>
+          <ul>
+            <li data-i18n-html="job3c"><b>專櫃間購物籃關聯分析（Apriori）</b>：以專櫃為單位，分析顧客在不同專櫃間消費的關聯，支援檔期聯合行銷</li>
+            <li data-i18n-html="job3a"><b>會員分析</b>：依辦卡年份、消費頻率與金額分析年度流失與新進會員比，以 <b>CLTV</b> 提出喚醒沉睡客的行銷建議</li>
+            <li data-i18n-html="job3b">以 <b>Tableau</b> 建置 <b>BI Dashboard</b>，呈現樓層、專櫃、業種與支付方式等業績指標，追蹤業績與檔期活動變化</li>
+          </ul>
+        </li>
+        <li class="edu">
+          <span class="when">2014/09 — 2018/06</span>
+          <h3 data-i18n="edu2Org">國立虎尾科技大學</h3>
+          <span class="title" data-i18n="edu2T">工業管理系 · 學士</span>
+          <p data-i18n="edu2P">修習品質管理、產線規劃、流程改善與系統設計；曾協助 PET 吹瓶機製造廠產線改善專案，以 FlexSim 與 SIMUL8 模擬產線稼動率，分析瓶頸並設計機台與人力配置改善方案。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2 data-i18n="skillH">技能</h2></div>
+      <p class="sec-sub" data-i18n="skillSub">涵蓋資料處理、分析方法與決策呈現。</p>
+      <div class="skill-grid">
+        <div class="skill">
+          <div class="skill-head"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><h3 data-i18n="sk1h">資料工程</h3></div>
+          <p data-i18n="sk1p">設計與維護分析用資料表，使資料可查詢且定義一致。</p>
+          <ul class="chips"><li>Presto SQL</li><li>Hive</li><li>ETL</li><li data-i18n="sk1c">資料表設計</li><li data-i18n="sk1d">網路爬蟲（統一超商時期 Python）</li><li>Apps Script</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-head"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><h3 data-i18n="sk2h">數據分析</h3></div>
+          <p data-i18n="sk2p">將業務問題拆解為可驗證的假設與可追蹤的指標。</p>
+          <ul class="chips"><li>Python</li><li>ROAS / ROI</li><li data-i18n="sk2c">競品價格分析</li><li data-i18n="sk2d">平台廣告分析</li><li data-i18n="sk2e">流程改善與系統設計</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-head"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h3 data-i18n="sk3h">BI 與自動化</h3></div>
+          <p data-i18n="sk3p">儀表板與自動化報表，使團隊能即時掌握最新數字。</p>
+          <ul class="chips"><li>Excel</li><li>Tableau</li><li>SSRS</li><li data-i18n="sk3c">自動化報表</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-head"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><h3 data-i18n="sk4h">AI 工具</h3></div>
+          <p data-i18n="sk4p">善用公司導入的 AI 工具於查詢、開發與監控：Text-to-SQL、AI 輔助開發、AI Bot 推送與對話式問答查詢，並建置 Markdown 知識庫供 AI 助手自助取數。</p>
+          <ul class="chips"><li data-i18n="sk4c">AI 輔助開發（Claude Code 等）</li><li>Text-to-SQL</li><li data-i18n="sk4d">AI Bot 推送與問答查詢</li><li data-i18n="sk4e">Markdown 知識庫</li></ul>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+      <div class="skill">
+        <div class="skill-head"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><h3 data-i18n="certH">證照與語言</h3></div>
+        <ul class="chips">
+          <li data-i18n="cert1">品質管理技術師</li><li data-i18n="cert2">工業工程師</li><li data-i18n="cert3">製造管理技術師</li><li data-i18n="cert4">生產與作業管理技術師</li><li data-i18n="cert5">EEC ERP 企業資源規劃（鼎新配銷模組）</li><li data-i18n="cert6">精實工程師</li><li data-i18n="cert7">iPAS 智慧化生產工程師（初級）</li><li data-i18n="cert8">Microsoft Office Specialist（MOS）Excel Expert</li>
+        </ul>
+        <p data-i18n-html="certLang" style="margin:14px 0 0">語言：英文（聽說讀寫中等）<span style="color:var(--dim)"> · 台語精通</span></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact" id="contact">
+    <div class="wrap contact-in">
+      <h2 data-i18n="contactH">歡迎來信聯繫</h2>
+      <p data-i18n="contactP">如需進一步了解競品價格追蹤與價格分析、平台廣告分析或資料基礎建設相關經驗，歡迎來信聯繫。</p>
+      <div class="mail-row">
+        <a class="btn btn-primary" href="mailto:maozhou0112@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          maozhou0112@gmail.com
+        </a>
+        <button class="btn btn-ghost" type="button" id="copyMail">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="copyBtn">複製 Email</span>
+        </button>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+    </div>
+    <footer>
+      <div class="wrap foot-in">
+        <span data-i18n="foot1">王茂洲 Joel Wang · Senior Data Analyst · 台北</span>
+        <span class="mono">© 2026 JOEL WANG</span>
+      </div>
     </footer>
-    <!-- 引入 Bootstrap JavaScript 檔案 -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  </div>
+</main>
 
+<script>
+var PROJECTS = [
+  { org:"shopee", orgLabel:{zh:"Shopee Taiwan",en:"Shopee Taiwan"},
+    title:{zh:"競品價格追蹤體系",en:"Competitor Price Tracking"},
+    p:{zh:"競品價格變動頻繁，人工巡查難以即時掌握，影響定價決策時效。",en:"Frequent competitor price changes could not be tracked manually, delaying pricing decisions."},
+    a:{zh:"建立競品價格追蹤流程，涵蓋 <b>3 個競品平台</b>的價格資料。資料經四層流程處理：爬取、AI 比對（商品對齊採 AI 比對加人工維護錯配移除，並以價差門檻排除不合理配對）、人工入稿與整合彙總；多數資料每日更新、部分每週更新。由我負責串接整合約 <b>40 張 Hive 資料表</b>（含跨團隊建置的表，持續與各團隊溝通並開立需求調整），約 <b>20 張由我直接負責</b>；涉及 3 個技術團隊與 7+ 業務單位，欄位與指標定義由我對齊維護。",en:"Built a competitor price tracking process covering price data from <b>3 competitor platforms</b>. Data flows through four layers: crawling, AI matching (product alignment via AI matching plus manually maintained mismatch removal, with price-gap thresholds excluding implausible pairings), manual input, and integration; most data updates daily, some weekly. I am responsible for integrating <b>~40 Hive tables</b> (including tables built across teams, with ongoing cross-team coordination and change requests), <b>~20 directly under my responsibility</b>; involving 3 technical teams and 7+ business units, with field and metric definitions aligned and maintained by me."},
+    v:{zh:"建置並維護 <b>4 個 Dashboard</b>（2 個比價、2 個資料瀏覽），定價團隊得以一致的定義掌握市場價格，決策依據由經驗判斷轉為資料分析；關鍵品類價格競爭力於競品 A 平台由 <b>10%</b> 提升至 <b>30%</b>、B 平台由 <b>50%</b> 提升至 <b>70%</b>。",en:"Built and maintain <b>4 dashboards</b> (2 for price comparison, 2 for data browsing), giving the pricing team a consistent view of market prices and moving decisions from judgment alone to data; key-category price competitiveness rose from <b>10%</b> to <b>30%</b> on competitor platform A and from <b>50%</b> to <b>70%</b> on competitor platform B."},
+    tags:["Hive","Presto SQL","ETL"] },
+  { org:"shopee", orgLabel:{zh:"Shopee Taiwan",en:"Shopee Taiwan"},
+    title:{zh:"自家平台買家實付價估算",en:"Own-Platform Buyer Effective-Price Estimation"},
+    p:{zh:"自家平台標價不等於買家實際成交價；折扣、優惠券與活動疊加後，買家實付價難以準確估算。",en:"On our own platform, list prices differ from what buyers actually pay once discounts, coupons, and campaigns are stacked, making the effective price difficult to estimate."},
+    a:{zh:"整合自家平台訂單、促銷與優惠券資料，建立<b>買家實付價估算</b>與<b>折扣率推估</b>，涵蓋平台券、店鋪券、折扣與回饋、運費等共 <b>16 種優惠組合</b>，估算疊加後的實際成交價格；估算方法經與實際成交對照誤差後採用。",en:"Integrated our own platform's order, promotion, and coupon data to build <b>buyer effective-price estimation</b> and <b>discount-rate estimation</b> covering <b>16 combinations</b> of platform coupons, store coupons, discounts and rebates, and shipping fees, for transaction prices after stacked offers; the estimation method was adopted after validating its error against actual transactions."},
+    v:{zh:"促銷力道得以接近實際成交的價格為基準評估，而非僅依標價。",en:"Provided a transaction-based baseline for evaluating promotion depth instead of relying on list prices."},
+    tags:["Presto SQL","Python"] },
+  { org:"shopee", orgLabel:{zh:"Shopee Taiwan",en:"Shopee Taiwan"},
+    title:{zh:"AI Bot 異常與價差推送、問答查詢",en:"AI Bot Anomaly & Price-Gap Alerts and Q&A Queries"},
+    p:{zh:"價格與關鍵指標異常多於報表產出後才被發現，反應時間過長。",en:"Price and KPI anomalies were typically detected only after reports were produced, delaying response."},
+    a:{zh:"以 <b>AI Bot</b> 聚合競品價格與關鍵指標，自動推送價格與關鍵指標異常及銷量大且有價差的品項給訂閱的業務單位；需求方也可透過 Bot 以對話方式提問查詢，Bot 即時回覆。",en:"An <b>AI Bot</b> aggregates competitor prices and key metrics, automatically pushing price and KPI anomalies and high-sales items with price gaps to subscribed business units; stakeholders can also ask questions conversationally through the Bot and receive answers in real time."},
+    v:{zh:"業務單位由被動查閱報表改為主動收到推送，並可透過 Bot 查詢，縮短反應時間。",en:"Shifted business units from passive report review to proactive alerts and Bot queries, shortening response time."},
+    tags:["AI Bot","Automation"] },
+  { org:"shopee", orgLabel:{zh:"Shopee Taiwan",en:"Shopee Taiwan"},
+    title:{zh:"平台廣告分析：版位流量與 Paid Ads",en:"Platform Ad Analysis: Placement Traffic & Paid Ads"},
+    p:{zh:"各版位流量與 Paid Ads 成效分散，行銷團隊難以即時追蹤 ROAS／ROI 並調整競價與預算。",en:"Placement traffic and Paid Ads performance were scattered, making it hard for the marketing team to track ROAS/ROI promptly and adjust bidding and budgets."},
+    a:{zh:"整合各版位流量與 Paid Ads 數據，進行<b>版位流量分析</b>，建立自動化 <b>ROAS／ROI</b> 追蹤報表。",en:"Integrated placement traffic and Paid Ads data for <b>placement traffic analysis</b> and built automated <b>ROAS/ROI</b> tracking reports."},
+    v:{zh:"協助行銷團隊優化競價策略與預算配置。",en:"Helped the marketing team optimize bidding strategy and budget allocation."},
+    tags:["Paid Ads","ROAS / ROI"] },
+  { org:"uni", orgLabel:{zh:"統一超商",en:"Uni-President (7-Eleven)"},
+    title:{zh:"促銷與優惠券成效、VIP 會員分析",en:"Promotion, Coupon & VIP Member Analysis"},
+    p:{zh:"促銷活動與優惠券種類眾多，須辨識真正帶動銷售的活動與高價值會員。",en:"With many promotions and coupons in market, the campaigns driving sales and the high-value members needed to be identified."},
+    a:{zh:"分析<b>促銷與優惠券成效</b>與核銷表現，並進行 <b>VIP 會員分析</b>，搭配商品層級購物籃關聯分析（Apriori）辨識高價值客群與商品關聯。",en:"Analyzed <b>promotion and coupon effectiveness</b> and redemption; conducted <b>VIP member analysis</b> and identified high-value segments and product associations through it and product-level market basket analysis (Apriori)."},
+    v:{zh:"行銷資源得以集中投入成效較佳的活動與客群。",en:"Enabled marketing resources to be concentrated on the most effective campaigns and segments."},
+    tags:["Promotion","Member Analysis"] },
+  { org:"uni", orgLabel:{zh:"統一超商",en:"Uni-President (7-Eleven)"},
+    title:{zh:"品類對應、品牌解析與決策儀表板",en:"Category Mapping, Brand Parsing & Dashboards"},
+    p:{zh:"商品品類與品牌命名不一致，各團隊指標定義不同，導致數字無法對照。",en:"Inconsistent category and brand naming and differing metric definitions prevented figures from being compared across teams."},
+    a:{zh:"以 Python 爬蟲（BeautifulSoup／Selenium）蒐集資料、jieba／difflib 建立<b>品類對應與品牌解析</b>規則以統一指標定義，並以 Tableau／SSRS 建置<b>決策儀表板</b>。",en:"Collected data with Python scrapers (BeautifulSoup/Selenium); applied jieba/difflib <b>category mapping and brand parsing</b> rules to unify metric definitions and built Tableau/SSRS <b>decision dashboards</b>."},
+    v:{zh:"跨團隊以一致的數字進行討論，並大幅減少人工彙整報表時間；<b>ETL／SQL 優化使自動排程總耗時減少逾 70%</b>。",en:"Aligned cross-team discussions on consistent figures and substantially reduced manual report compilation; <b>ETL/SQL optimization reduced total automated job runtime by over 70%</b>."},
+    tags:["Tableau","SSRS"] },
+  { org:"side", orgLabel:{zh:"個人專案",en:"Side Project"},
+    title:{zh:"蔬果批發 AI 訂單轉譯系統",en:"AI Order Translation for Produce Wholesalers"},
+    p:{zh:"蔬果批發訂單多以 LINE 訊息傳入，品項俗名、數量與單位寫法不一，人工逐筆整理耗時且容易出錯。",en:"Produce wholesale orders arrive as LINE messages with inconsistent item nicknames, quantities, and units, making manual order-by-order processing slow and error-prone."},
+    a:{zh:"建置 <b>LINE AI 訂單轉譯系統</b>：以 AI 解析訊息中的品項、數量、單位與出貨日期，搭配俗名與客戶對照資料統一品項名稱；無法確認的內容標記為待人工確認，不自行猜測。訂單經手機版介面覆核確認後，產出各客戶<b>出貨單</b>與<b>品項彙總</b>，並支援出貨單列印。",en:"Built a <b>LINE AI order-translation system</b>: AI parses items, quantities, units, and delivery dates from messages, with alias and customer reference data standardizing item names; anything unconfirmed is flagged for human review rather than guessed. After review and confirmation in a mobile interface, the system produces per-customer <b>delivery notes</b> and <b>item summaries</b>, with delivery-note printing supported."},
+    v:{zh:"將收單、AI 轉譯、人工確認到出貨單產出串成完整流程，人工只需處理例外項目，降低整理時間與漏單、錯單風險；展現將 AI 應用於傳統產業的流程改善與系統設計實作能力。",en:"Connects order intake, AI translation, human confirmation, and delivery-note output into one flow, leaving only exceptions for manual handling and reducing processing time and the risk of missed or incorrect orders; demonstrates applying AI to process improvement and system design in a traditional industry."},
+    tags:["LINE","AI","Apps Script"] }
+];
 
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+var I18N = {
+  zh:{}, /* Chinese is the authored default in the HTML */
+  en:{
+    brand:"Joel Wang", navAbout:"About", navProjects:"Projects", navExp:"Experience", navSkills:"Skills", navContact:"Contact",
+    status:"E-commerce & Retail Analytics",
+    name:"Joel Wang", role:"Senior Data Analyst", loc:"Taipei, Taiwan",
+    lede:"6 years of retail and e-commerce analytics experience, with a manufacturing background in process improvement and system design. Currently at <strong>Shopee Taiwan</strong>, responsible for competitor price tracking and price analysis, as well as platform advertising analysis.",
+    ctaMail:"Email me", ctaProjects:"View projects", tagPricing:"Competitor Price Tracking", tagMember:"Platform Ad Analysis",
+    pipeTitle:"Data process under my responsibility",
+    src1:"Competitor prices", src2:"Orders", src3:"Promotions",
+    hubTitle:"Hive data layer", hubSub:"ETL scheduling, field and metric definition alignment",
+    out1:"Own-platform effective-price estimation", out3:"AI Bot alerts & Q&A queries",
+    adStripT:"Platform ad analysis", adStripS:"Placement traffic analysis · Automated Paid Ads ROAS/ROI tracking reports",
+    st1u:"yrs", st1:"Data analytics experience across pricing, advertising, promotions, and member analysis",
+    st2u:"domains", st2:"Department stores, convenience stores, e-commerce, and manufacturing",
+    st3u:"projects", st3:"Selected representative projects, plus 1 side project",
+    st4t:"Cross-functional integration", st4:"Working with 3 technical teams and 7+ business units",
+    aboutH:"About me", aboutSub:"Consumer, product, and price analytics experience across retail channels and e-commerce platforms.",
+    about1:"Currently at Shopee Taiwan, responsible for <strong>competitor price tracking and price analysis</strong> and <strong>platform advertising analysis</strong>: the former estimates own-platform buyer effective prices so the pricing team can monitor market prices under consistent definitions; the latter covers placement traffic analysis and automated Paid Ads ROAS/ROI tracking reports, helping the marketing team optimize bidding strategy and budget allocation.",
+    about2:"Specialized in <strong>data analysis</strong>, with <strong>process improvement</strong> as the means: breaking business problems into testable hypotheses, validating them with data, redesigning workflows, and tracking decision outcomes. Graduate research covered <strong>customer behavior state-transition prediction</strong>, with a conference paper on perishable-product sales forecasting across convenience-store locations; during the master's program, I completed a department-store internship, followed by promotion, member, and product analytics at Uni-President (7-Eleven). As an undergraduate, I assisted with a production-line improvement project at a PET blow-molding machine manufacturer, using FlexSim and SIMUL8 to simulate the production line, analyze bottlenecks, and propose machine and staffing allocation improvements.",
+    about3:"Analytical results are also built into systems and tools — including the competitor price tracking process, own-platform buyer effective-price estimation, and an AI Bot for alerts and conversational Q&A (ask in natural language, get answers in real time) — and I make effective use of the <strong>AI tools adopted by the company</strong> (Text-to-SQL and AI-assisted development) in my analysis, enabling teams to make pricing and advertising decisions with current data.",
+    focusH:"Areas of Expertise",
+    focus1:"<b>Competitor price tracking & analysis</b>: competitor price collection, own-platform buyer effective-price and discount-rate estimation",
+    focus2:"<b>Platform ad analysis</b>: placement traffic analysis and automated Paid Ads ROAS/ROI tracking, helping optimize bidding strategy and budget allocation",
+    focus3:"<b>Data foundations & automation</b>: Hive/ETL table integration, AI Bot alerts and Q&A queries, Text-to-SQL and AI-assisted development",
+    focus4:"<b>Process improvement & system design</b>: production-line simulation, bottleneck analysis, and workflow redesign, applied to data pipelines and automation tools",
+    projH:"Selected projects", projSub:"Each project begins with a business problem: define the problem, build the data and tools, and track decision outcomes.",
+    fAll:"All", fUni:"Uni-President (7-Eleven)", sideH:"Side project", sideSub:"Outside work, applying AI, process improvement, and system design to traditional-industry operations.",
+    expH:"Experience & education", expSub:"From department-store and convenience-store retail analytics to e-commerce competitor price tracking and platform ad analysis.",
+    present:"Present", job3when:"During master's program",
+    job1t:"Senior Data Analyst · Competitor Price Tracking & Platform Ad Analysis",
+    job1p:"Responsible for competitor price tracking and price analysis, as well as platform advertising analysis.",
+    job1a:"<b>Competitor price tracking (owner)</b>: covering 3 competitor platforms and a four-layer processing flow; integrating <b>~40 Hive tables</b> (~20 directly under my responsibility), aligning field and metric definitions across 3 technical teams and 7+ business units, and building and maintaining <b>4 dashboards</b>",
+    job1b:"<b>Own-platform buyer effective-price estimation</b> and discount-rate estimation: integrating order, promotion, and coupon data; the method was adopted after validating its error against actual transactions",
+    job1c:"<b>Platform ad analysis</b>: placement traffic analysis and automated Paid Ads <b>ROAS/ROI</b> tracking reports, helping the marketing team optimize bidding strategy and budget allocation",
+    job1d:"<b>AI Bot alerts & conversational Q&A</b>: anomaly and price-gap items are pushed automatically to subscribed business units; stakeholders can also ask questions conversationally through the Bot",
+    job1e:"Cross-functional support across category, member, logistics, seller operations, and revenue analysis, and help unifying metric definitions",
+    job1f:"Automated Hive ingestion with <b>Apps Script</b> and built a <b>Markdown knowledge base</b> enabling AI assistants to retrieve data self-service",
+    job2org:"Uni-President (7-Eleven)", job2t:"Data Analysis Specialist",
+    job2p:"Responsible for promotion, member, and product analytics; built dashboards and automated reports supporting marketing and category teams.",
+    job2a:"Analyzed <b>promotion and coupon effectiveness</b> and redemption, supporting marketing and category decisions",
+    job2b:"Conducted <b>VIP member analysis</b>; product-level <b>market basket analysis (Apriori)</b>",
+    job2c:"Collected external data with <b>Python scrapers (BeautifulSoup/Selenium)</b>; <b>jieba/difflib</b> product classification, category mapping, and brand parsing",
+    job2d:"Cross-departmental and investee <b>BI dashboards with Tableau/SSRS</b>, reducing manual compilation",
+    job2e:"<b>Data analytics training and enablement</b> across more units",
+    job2f:"Optimized <b>ETL/SQL</b>, reducing total automated job runtime by <b>over 70%</b>",
+    eduOrg:"National Kaohsiung University of Science and Technology",
+    eduT:"M.S., Department of Marketing and Distribution Management",
+    eduP:"Graduate research in marketing and distribution management. Master's thesis: \"A Study on the Customer Behavior State Transition Prediction Model.\"",
+    eduConf:"<b style=\"color:var(--ink)\">Conference paper</b>: \"Sales Forecasting of Multiple Perishable Products Across Multiple Stores: A Case Study of a Well-Known Convenience Store Chain in Taiwan\" (Su, Ou &amp; Wang), presented at CIIE 2019, the Chinese Institute of Industrial Engineers Annual Conference.",
+    edu2Org:"National Formosa University",
+    edu2T:"Bachelor's, Department of Industrial Management",
+    edu2P:"Studied quality management, production line planning, process improvement, and system design; assisted with a production-line improvement project at a PET blow-molding machine manufacturer, simulating production-line utilization with FlexSim and SIMUL8, analyzing bottlenecks and designing machine and staffing allocation improvements.",
+    job3org:"Gaoqing Fashion Co., Ltd. · Department Store Retailer",
+    job3t:"Intern (Title: Marketing Planning Staff) · Data Analysis",
+    job3p:"Two-month internship in department-store retail during the master's program, working in data analysis.",
+    job3c:"<b>Counter-level market basket analysis (Apriori)</b>: analyzed associations between customers' purchases across department-store counters to support joint campaign planning",
+    job3a:"<b>Member analysis</b>: analyzed annual churn and new-member ratio by card signup year, purchase frequency, and spend; used <b>CLTV</b> to recommend approaches for reactivating dormant customers",
+    job3b:"Built <b>Tableau BI dashboards</b> covering floor, counter, category, and payment-method performance metrics to track sales and campaign results",
+    skillH:"Skills", skillSub:"Covering data processing, analytical methods, and decision-ready presentation.",
+    sk1h:"Data Engineering", sk1p:"Design and maintenance of analytics tables, ensuring data is queryable and definitions are consistent.", sk1c:"Table Design", sk1d:"Web Scraping (Python, Uni-President period)",
+    sk2h:"Data Analysis", sk2p:"Breaking business problems into testable hypotheses and trackable metrics.", sk2c:"Competitor Price Analysis", sk2d:"Platform Ad Analysis", sk2e:"Process Improvement & System Design",
+    sk3h:"BI & Automation", sk3p:"Dashboards and automated reports enabling teams to access current figures promptly.", sk3c:"Automated Reporting",
+    sk4h:"AI Tools", sk4p:"Effective use of company-adopted AI tools for querying, development, and monitoring: Text-to-SQL, AI-assisted development, AI Bot alerts and conversational Q&A, and a Markdown knowledge base enabling AI assistants to retrieve data self-service.", sk4c:"AI-Assisted Development (Claude Code etc.)", sk4d:"AI Bot Alerts & Q&A Queries", sk4e:"Markdown Knowledge Base",
+    certH:"Certifications & Languages",
+    cert1:"Quality Management Technician", cert2:"Industrial Engineer", cert3:"Manufacturing Management Technician", cert4:"Production and Operations Management Technician", cert5:"EEC ERP Enterprise Resource Planning (Digiwin Distribution Module)", cert6:"Lean Engineer", cert7:"iPAS Smart Production Engineer (Basic)", cert8:"Microsoft Office Specialist (MOS) Excel Expert",
+    certLang:"Languages: English (intermediate listening, speaking, reading, and writing)<span style=\"color:var(--dim)\"> · Taiwanese Hokkien (fluent)</span>",
+    contactH:"Contact",
+    contactP:"For further information on experience in competitor price tracking and price analysis, platform advertising analysis, or data foundations, please feel free to contact me by email.",
+    copyBtn:"Copy email", foot1:"Joel Wang · Senior Data Analyst · Taipei",
+    copied:"Email copied to clipboard.", copyFail:"Copy failed — please copy it manually: maozhou0112@gmail.com",
+    lblP:"Problem", lblA:"Approach", lblV:"Value"
+  }
+};
+I18N.zh = { copied:"已複製 Email 到剪貼簿。", copyFail:"複製失敗，請手動複製：maozhou0112@gmail.com", lblP:"問題", lblA:"做法", lblV:"價值" };
 
-    <!-- 引入Bootstrap JS -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+var lang = "zh";
+var zhCache = {};
+document.querySelectorAll("[data-i18n],[data-i18n-html]").forEach(function(el){
+  var key = el.getAttribute("data-i18n") || el.getAttribute("data-i18n-html");
+  zhCache[key] = el.innerHTML;
+});
+
+function cardHtml(p, L){
+    return '<article class="card" data-org="'+p.org+'">'
+      + '<div class="card-top"><h3>'+p.title[lang]+'</h3><span class="org '+p.org+'">'+p.orgLabel[lang]+'</span></div>'
+      + '<dl class="steps">'
+      + '<div class="p"><dt>'+L.lblP+'</dt><dd>'+p.p[lang]+'</dd></div>'
+      + '<div class="a"><dt>'+L.lblA+'</dt><dd>'+p.a[lang]+'</dd></div>'
+      + '<div class="v"><dt>'+L.lblV+'</dt><dd>'+p.v[lang]+'</dd></div>'
+      + '</dl>'
+      + '<ul class="tags">'+p.tags.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul>'
+      + '</article>';
+}
+function renderProjects(){
+  var L = I18N[lang];
+  document.getElementById("cards").innerHTML = PROJECTS.filter(function(p){return p.org!=="side"}).map(function(p){return cardHtml(p,L)}).join("");
+  document.getElementById("sideCards").innerHTML = PROJECTS.filter(function(p){return p.org==="side"}).map(function(p){return cardHtml(p,L)}).join("");
+  applyFilter();
+}
+var currentFilter = "all";
+function applyFilter(){
+  document.querySelectorAll("#cards .card").forEach(function(c){
+    c.hidden = currentFilter !== "all" && c.getAttribute("data-org") !== currentFilter;
+  });
+}
+document.querySelectorAll(".filters button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    currentFilter = btn.getAttribute("data-filter");
+    document.querySelectorAll(".filters button").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    applyFilter();
+  });
+});
+
+function setLang(next){
+  lang = next;
+  document.getElementById("nameEn").style.display = lang === "en" ? "none" : "";
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.getElementById("langZh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  document.querySelectorAll("[data-i18n],[data-i18n-html]").forEach(function(el){
+    var key = el.getAttribute("data-i18n") || el.getAttribute("data-i18n-html");
+    if(lang === "zh"){ el.innerHTML = zhCache[key]; }
+    else if(I18N.en[key] != null){ el.innerHTML = I18N.en[key]; }
+  });
+  document.getElementById("copyNote").textContent = "";
+  renderProjects();
+}
+document.getElementById("langZh").addEventListener("click", function(){ setLang("zh"); });
+document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
+
+document.getElementById("copyMail").addEventListener("click", function(){
+  var note = document.getElementById("copyNote");
+  function done(ok){ note.textContent = ok ? I18N[lang].copied : I18N[lang].copyFail; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText("maozhou0112@gmail.com").then(function(){done(true);}, function(){done(false);});
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = "maozhou0112@gmail.com";
+    document.body.appendChild(ta); ta.select();
+    try{ done(document.execCommand("copy")); }catch(e){ done(false); }
+    document.body.removeChild(ta);
+  }
+});
+
+var qLang = null;
+try{ qLang = new URLSearchParams(window.location.search).get("lang"); }catch(e){}
+if(qLang === "en" || qLang === "zh"){ setLang(qLang); } else { renderProjects(); }
+</script>
 </body>
-
 </html>
